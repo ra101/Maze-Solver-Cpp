@@ -13,7 +13,7 @@ int UI();
 int main()
 {
     Maze *maze;
-    char *imageName="#stops.png";
+    const char* imageName = "#normal.png";
     maze=new Maze(imageName);
    system("clear");
     int switchVariable =UI();
