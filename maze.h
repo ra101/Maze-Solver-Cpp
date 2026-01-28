@@ -1,7 +1,7 @@
 #include<vector>
 #include<iterator>
 #include<math.h>
-#include "opencv2/core/version.hpp"
+#include <opencv2/core/version.hpp>
 #include <opencv2/highgui/highgui.hpp>
 
 class Maze
@@ -20,9 +20,9 @@ public:
     std::vector<int> path;
 
     long int steps;
-    Maze(char* imageName)
+    Maze(const char* imageName)
     {
-        image = cv::imread(imageName , CV_LOAD_IMAGE_COLOR); //BGR format
+        image = cv::imread(imageName, cv::IMREAD_COLOR); //BGR format
           if(! image.data ) 
           {
       std::cout <<  "Could not open or find the image" << std::endl ;
@@ -240,12 +240,12 @@ public:
             image.data[ (  width * (*itr)->y +  (*itr)->x )*3 ]=255;
         }
 
-    cv::namedWindow("#solved", CV_WINDOW_NORMAL);
+    cv::namedWindow("#solved", cv::WINDOW_NORMAL);
 
     // first argument: name of the window
     // second argument: image to be shown(Mat object)
     std::vector<int> compression_params;
-    compression_params.push_back(CV_IMWRITE_PNG_COMPRESSION);
+    compression_params.push_back(cv::IMWRITE_PNG_COMPRESSION);
     compression_params.push_back(9);
 
     cv::imwrite("#solved.png", image, compression_params);
